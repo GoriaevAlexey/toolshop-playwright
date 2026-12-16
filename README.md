@@ -1,6 +1,6 @@
 # Toolshop — Playwright + TypeScript Test Automation
 
-![Playwright Tests](https://github.com/<your-username>/toolshop-playwright/actions/workflows/playwright.yml/badge.svg)
+![Playwright Tests](https://github.com/GoriaevAlexey/toolshop-playwright/actions/workflows/playwright.yml/badge.svg)
 
 UI, API and hybrid automated tests for [Practice Software Testing (Toolshop)](https://practicesoftwaretesting.com), a realistic e-commerce demo app.
 
