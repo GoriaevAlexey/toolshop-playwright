@@ -15,10 +15,15 @@ export class ProductPage {
     this.addToCart = page.getByTestId('add-to-cart');
   }
 
-  async addToCartTimes(times: number): Promise<void> {
-    for (let i = 1; i < times; i++) {
-      await this.increaseQuantity.click();
+async addToCartTimes(times: number): Promise<void> {
+  for (let i = 1; i < times; i++) {
+    await this.increaseQuantity.click();
     }
+    // Wait until the server confirms the item was added to the cart
+    const addResponse = this.page.waitForResponse(
+    (r) => r.request().method() === 'POST' && /\/carts\/[^/]+$/.test(new URL(r.url()).pathname) && r.ok(),
+    );
     await this.addToCart.click();
-  }
+    await addResponse;
+ }
 }

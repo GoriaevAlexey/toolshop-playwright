@@ -15,7 +15,7 @@ test.describe('Shopping cart @ui', () => {
 
     await expect(header.cartQuantity).toHaveText('2');
 
-    await cartPage.open();
+    await header.cart.click();
     await expect(cartPage.productTitles.first()).toContainText('Combination Pliers');
     await expect(cartPage.productQuantities.first()).toHaveValue('2');
 
