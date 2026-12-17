@@ -33,6 +33,6 @@ test.describe('Products API @api', () => {
     );
   });
 
-  // TODO (your turn): GET /products/search?q=hammer returns only hammers
-  // TODO (your turn): GET /products?sort=price,asc returns prices in ascending order
+  // TODO: GET /products/search?q=hammer returns only hammers
+  // TODO: GET /products?sort=price,asc returns prices in ascending order
 });

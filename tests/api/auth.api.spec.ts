@@ -34,6 +34,6 @@ test.describe('Auth API @api', () => {
     expect(response.status()).toBe(401);
   });
 
-  // TODO (your turn): POST /users/register creates a user with a unique email
+  // TODO: POST /users/register creates a user with a unique email
   //   (generate it, e.g. `qa+${Date.now()}@example.com`), then log in with it
 });

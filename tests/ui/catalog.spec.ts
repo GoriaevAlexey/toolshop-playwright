@@ -39,6 +39,6 @@ test.describe('Product catalog @ui', () => {
       .toBe(true);
   });
 
-  // TODO (your turn): sort by name Z-A ('name,desc') and verify the order
-  // TODO (your turn): filter by a category checkbox and verify results
+  // TODO: sort by name Z-A ('name,desc') and verify the order
+  // TODO: filter by a category checkbox and verify results
 });

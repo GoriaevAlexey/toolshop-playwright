@@ -28,6 +28,6 @@ test.describe('Login @ui', () => {
     await expect(loginPage.passwordError).toBeVisible();
   });
 
-  // TODO (your turn): logout returns the user to a signed-out state
+  // TODO: logout returns the user to a signed-out state
   //  - log in, call header.logout(), assert header.signIn is visible
 });

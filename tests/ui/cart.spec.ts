@@ -23,6 +23,6 @@ test.describe('Shopping cart @ui', () => {
     expect(lineTotal).toBeCloseTo(unitPrice * 2, 2);
   });
 
-  // TODO (your turn): remove a product from the cart and verify the cart is empty
-  // TODO (your turn): full checkout E2E as a logged-in user (use the loggedInPage fixture)
+  // TODO: remove a product from the cart and verify the cart is empty
+  // TODO: full checkout E2E as a logged-in user (use the loggedInPage fixture)
 });

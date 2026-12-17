@@ -10,5 +10,5 @@ test.describe('API login -> UI @hybrid', () => {
     await expect(loggedInPage.getByTestId('nav-menu')).toBeVisible();
   });
 
-  // TODO (your turn): register a new user via API, then log in with it through the UI
+  // TODO: register a new user via API, then log in with it through the UI
 });
