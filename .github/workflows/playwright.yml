@@ -7,14 +7,17 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# The public demo site is protected by Cloudflare bot verification, which
+# challenges browser traffic from CI runners. CI therefore runs the API suite
+# (not challenged) plus a type check; UI and hybrid tests run locally.
 jobs:
-  test:
+  api-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -25,15 +28,12 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps
-
-      - name: Run tests
-        run: npx playwright test
+      - name: Run API tests
+        run: npx playwright test --project=api
 
       - name: Upload HTML report
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report
           path: playwright-report/

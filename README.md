@@ -13,7 +13,7 @@ UI, API and hybrid automated tests for [Practice Software Testing (Toolshop)](ht
 - **Stable locators** via `data-test` attributes (`testIdAttribute` in config)
 - **No hard waits** — web-first assertions and `expect.poll` for async UI updates
 - **Cross-browser** — Chromium, Firefox, WebKit
-- **CI** — GitHub Actions on every push/PR, HTML report uploaded as an artifact
+- **CI** — GitHub Actions on every push/PR: type check + API suite, HTML report uploaded as an artifact
 
 ## Project structure
 
@@ -60,6 +60,13 @@ Run against a local copy of the app (Docker):
 ```bash
 BASE_URL=http://localhost:4200 API_URL=http://localhost:8091 npm test
 ```
+## CI and bot protection
+
+The public demo site sits behind Cloudflare bot verification. Browser sessions from GitHub-hosted runners (datacenter IPs) get a "Verify you are human" challenge, so UI tests that pass locally fail in CI. Bypassing bot protection is not an option, so:
+
+- **CI** runs the type check and the **API suite** (the API is not challenged) on every push
+- **UI and hybrid tests** run locally: `npm run test:chromium`
+- Next step: run the app in Docker inside CI (the Toolshop project ships Docker images) and point `BASE_URL` / `API_URL` at it
 
 ## Design decisions
 
